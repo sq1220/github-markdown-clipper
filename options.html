@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub Markdown Clipper 设置</title>
+    <link rel="stylesheet" href="styles/options.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="header">
+        <div>
+          <p class="eyebrow">GitHub Markdown Clipper</p>
+          <h1>剪存设置</h1>
+        </div>
+        <button id="testButton" class="button secondary" type="button">测试连接</button>
+      </header>
+
+      <form id="optionsForm" class="panel">
+        <label class="field">
+          <span>GitHub Token</span>
+          <input id="token" name="token" type="password" autocomplete="off" placeholder="ghp_... 或 github_pat_...">
+          <small>建议使用 Fine-grained token，仅授予目标私有仓库 Contents 读写权限。</small>
+        </label>
+
+        <div class="grid">
+          <label class="field">
+            <span>Owner</span>
+            <input id="owner" name="owner" type="text" autocomplete="off" placeholder="octocat">
+          </label>
+
+          <label class="field">
+            <span>Repository</span>
+            <input id="repo" name="repo" type="text" autocomplete="off" placeholder="private-clips">
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span>Branch</span>
+            <input id="branch" name="branch" type="text" autocomplete="off" placeholder="main">
+          </label>
+
+          <label class="field">
+            <span>归档目录</span>
+            <input id="basePath" name="basePath" type="text" autocomplete="off" placeholder="clips">
+          </label>
+        </div>
+
+        <div class="grid">
+          <label class="field">
+            <span>图片大小上限 MB</span>
+            <input id="maxImageSizeMb" name="maxImageSizeMb" type="number" min="1" max="50" step="1">
+          </label>
+
+          <label class="field">
+            <span>视频大小上限 MB</span>
+            <input id="maxVideoSizeMb" name="maxVideoSizeMb" type="number" min="1" max="95" step="1">
+          </label>
+        </div>
+
+        <div class="toggles">
+          <label class="check">
+            <input id="includeTitle" name="includeTitle" type="checkbox">
+            <span>保存页面标题</span>
+          </label>
+
+          <label class="check">
+            <input id="includeSource" name="includeSource" type="checkbox">
+            <span>保存来源链接</span>
+          </label>
+        </div>
+
+        <footer class="actions">
+          <button class="button primary" type="submit">保存设置</button>
+          <button id="resetButton" class="button ghost" type="button">恢复默认</button>
+        </footer>
+      </form>
+
+      <section class="panel compact">
+        <h2>归档路径</h2>
+        <p id="pathPreview" class="path-preview">clips/YYYY/MM/DD/YYYY-MM-DD_HHMMSSmmm-xxxxxxxx-text.md</p>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+    </main>
+
+    <script type="module" src="src/options.js"></script>
+  </body>
+</html>

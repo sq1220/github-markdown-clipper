@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "GitHub Markdown Clipper",
+  "description": "Clip selected text, images, and videos from web pages into a private GitHub repository as timestamped Markdown notes.",
+  "version": "0.1.0",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "GitHub Markdown Clipper"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "src/content-script.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "<all_urls>"
+  ],
+  "permissions": [
+    "activeTab",
+    "contextMenus",
+    "scripting",
+    "storage"
+  ],
+  "options_page": "options.html"
+}

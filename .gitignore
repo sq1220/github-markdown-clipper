@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+*.log
+
+# Local editor and tooling state
+.idea/
+.vscode/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Packaged extension archives
+*.crx
+*.pem
+*.zip

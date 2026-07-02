@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub Markdown Clipper</title>
+    <link rel="stylesheet" href="styles/popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <h1>GitHub Clipper</h1>
+        <p id="repoStatus">读取设置中...</p>
+      </header>
+
+      <section class="actions">
+        <button id="clipSelection" class="button primary" type="button">剪存选中文字</button>
+        <button id="openOptions" class="button secondary" type="button">打开设置</button>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+    </main>
+
+    <script type="module" src="src/popup.js"></script>
+  </body>
+</html>
